@@ -133,15 +133,19 @@ def header():
     for off, col in ((5, "#2b3a78"), (0, "#ffcf5c")):
         for i, ch in enumerate(word):
             letters += pixels(FONT[ch].split(), x + i * 6 * size + off, 44 + off, size, col)
-    stars = "".join(f'<rect x="{(i * 197 + 31) % 830}" y="{(i * 83 + 17) % 190}" width="3" height="3" fill="#8b95b7" class="t{i % 3}"/>'
+    stars = "".join(f'<rect x="{(i * 197 + 31) % 830}" y="{(i * 83 + 17) % 254}" width="3" height="3" fill="#8b95b7" class="t{i % 3}"/>'
                     for i in range(34))
     css = (".t0{animation:t 3s infinite}.t1{animation:t 4s 1s infinite}.t2{opacity:.4}@keyframes t{50%{opacity:.1}}"
            ".c{animation:c 1.1s steps(1) infinite}@keyframes c{50%{opacity:0}}")
     mid = 'text-anchor="middle"'
-    body = ('<rect x="2" y="2" width="836" height="196" rx="12" fill="#0b1020" stroke="#2b3a78" stroke-width="3"/>'
+    saves = sum(1 for s in SLOTS if s[5])
+    corrupted = sum(1 for s in SLOTS if s[10] == "glitch")
+    body = ('<rect x="2" y="2" width="836" height="260" rx="12" fill="#0b1020" stroke="#2b3a78" stroke-width="3"/>'
             + stars + letters
-            + text(420, 164, "> SELECT A SAVE FILE <", 22, "#5fd38d", mid + ' class="c"'))
-    return svg(200, "concernedbow, select a save file", css, body)
+            + text(420, 156, f"{saves} saves found. {corrupted} corrupted.", 20, "#f4f1e6", mid)
+            + text(420, 202, "> SELECT A SAVE FILE <", 22, "#5fd38d", mid + ' class="c"')
+            + text(420, 242, "Do not turn off the console while side projects are saving.", 18, "#8b95b7", mid))
+    return svg(264, "concernedbow, select a save file", css, body)
 
 
 def slot(file, label, name, l1, l2, lang, lv, date, sprite, accent, fx):
