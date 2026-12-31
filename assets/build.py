@@ -33,19 +33,6 @@ PENGUIN = """
 ..dwwwwwwd..
 ...dwwwwd...
 ..ooo..ooo.."""
-CARD = """
-............
-............
-bbbbbbbbbbbb
-bbbbbbbbbbbb
-kkkkkkkkkkkk
-kkkkkkkkkkkk
-bbbbbbbbbbbb
-byybbbbbbbbb
-byybbbbwwwwb
-bbbbbbbbbbbb
-............
-............"""
 EYE = """
 ............
 ............
@@ -59,19 +46,6 @@ wwwwnkknwwww
 ....wwww....
 ............
 ............"""
-TOMATO = """
-.....nn.....
-...nnnnnn...
-..rrrnnrrr..
-.rrlrrrrrrr.
-rrllrrrrrrrr
-rrlrrrrrrrrr
-rrrrrrrrrrrr
-rrrrrrrrrrrr
-rrrrrrrrrrrr
-.rrrrrrrrrr.
-..rrrrrrrr..
-....rrrr...."""
 PLUS = "\n" + "\n".join(["............"] * 2 + [".....dd....."] * 3 + ["..dddddddd.."] * 2
                         + [".....dd....."] * 3 + ["............"] * 2)
 
@@ -79,15 +53,11 @@ PLUS = "\n" + "\n".join(["............"] * 2 + [".....dd....."] * 3 + ["..dddddd
 SLOTS = [
     ("slot-1", "SLOT 1", "ps5-capture-gallery", "Gets screenshots off a jailbroken PS5", "and onto your phone.",
      "C", "LV 0.1.0", "DEC 2026", CAMERA, "#5aa9ff", "flash"),
-    ("slot-2", "SLOT 2", "tux", "AI agent that fixes your Linux machine.", "Comes with an undo, just in case.",
+    ("slot-2", "SLOT 2", "tux", "AI agent that fixes your Linux machine.", "Comes with a journal and undo, just in case.",
      "Python", "LV 0.1.2", "OCT 2026", PENGUIN, "#ffcf5c", "bob"),
-    ("slot-3", "SLOT 3", "project-wakeru", "Credit card challenger app from uni.", "Full setup guide: \"run app i guess\"",
-     "Flutter", "LV ???", "JAN 2023", CARD, "#b58cff", ""),
-    ("slot-4", "SLOT 4", "blinkyblink", "Spots blinks through your webcam.", "You get 40 frames, so blink quickly.",
+    ("slot-3", "SLOT 3", "blinkyblink", "Spots blinks through your webcam.", "",
      "Python", "LV ???", "OCT 2022", EYE, "#5fd38d", "blink"),
-    ("slot-5", "SLOT 5", "tomato-delivery", "SAVE DATA CORRUPTED", "Dev notes: \"yeah this did not happen.\"",
-     "React Native", "LV 0", "JUN 2023", TOMATO, "#f2545b", "glitch"),
-    ("slot-6", "SLOT 6", "[ empty ]", "Exploring...", "Next side project loads here.",
+    ("slot-4", "SLOT 4", "[ empty ]", "God knows what bs project will show up next.", "",
      "", "", "", PLUS, "#7482ad", "pulse"),
 ]
 
@@ -149,18 +119,19 @@ def header():
 
 
 def slot(file, label, name, l1, l2, lang, lv, date, sprite, accent, fx):
+    dy = 0 if l2 else 12  # centre slots that only have one line of text
     dash = "" if lang else ' stroke-dasharray="10 8"'
     body = (f'<rect x="2" y="2" width="836" height="146" rx="12" fill="#121a33" stroke="{accent}" stroke-width="3"{dash}/>'
             '<rect x="26" y="15" width="120" height="120" rx="8" fill="#1d2850"/>'
             f'<g class="s" shape-rendering="crispEdges">{pixels(sprite.strip().split(chr(10)), 38, 27, 8)}</g>'
-            + text(170, 40, label, 17, accent)
-            + text(170, 74, name, 28, "#f4f1e6")
-            + text(170, 104, l1, 19, accent if fx == "glitch" else "#c3cae0")
+            + text(170, 40 + dy, label, 17, accent)
+            + text(170, 74 + dy, name, 28, "#f4f1e6")
+            + text(170, 104 + dy, l1, 19, accent if fx == "glitch" else "#c3cae0")
             + text(170, 130, l2, 19, "#c3cae0"))
     if lang:
         end = 'text-anchor="end"'
-        body += (text(814, 40, f"LAST PLAYED {date}", 17, "#8b95b7", end)
-                 + text(814, 74, f"{lang} / {lv}", 19, accent, end))
+        body += (text(814, 40 + dy, f"LAST PLAYED {date}", 17, "#8b95b7", end)
+                 + text(814, 74 + dy, f"{lang} / {lv}", 19, accent, end))
     return svg(150, f"{label}: {name}", EFFECTS[fx], body)
 
 
