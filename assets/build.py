@@ -109,10 +109,9 @@ def header():
            ".c{animation:c 1.1s steps(1) infinite}@keyframes c{50%{opacity:0}}")
     mid = 'text-anchor="middle"'
     saves = sum(1 for s in SLOTS if s[5])
-    corrupted = sum(1 for s in SLOTS if s[10] == "glitch")
     body = ('<rect x="2" y="2" width="836" height="260" rx="12" fill="#0b1020" stroke="#2b3a78" stroke-width="3"/>'
             + stars + letters
-            + text(420, 156, f"{saves} saves found. {corrupted} corrupted.", 20, "#f4f1e6", mid)
+            + text(420, 156, f"{saves} saves found.", 20, "#f4f1e6", mid)
             + text(420, 202, "> SELECT A SAVE FILE <", 22, "#5fd38d", mid + ' class="c"')
             + text(420, 242, "Do not turn off the console while side projects are saving.", 18, "#8b95b7", mid))
     return svg(264, "concernedbow, select a save file", css, body)

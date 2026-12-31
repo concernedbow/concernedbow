@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/header.svg" width="600" alt="concernedbow. 3 saves found. 0 corrupted. Select a save file. Do not turn off the console while side projects are saving."></p>
+<p align="center"><img src="assets/header.svg" width="600" alt="concernedbow. 3 saves found. Select a save file. Do not turn off the console while side projects are saving."></p>
 
 <p align="center"><a href="https://spotify-github-profile.kittinanx.com/api/view?uid=1n0tvt3ms1tgv7nxizu9pgn3r&amp;redirect=true"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=1n0tvt3ms1tgv7nxizu9pgn3r&amp;cover_image=false&amp;theme=default&amp;show_offline=true&amp;background_color=121a33&amp;bar_color=5fd38d" width="260" alt="What I am playing on Spotify"></a></p>
 
